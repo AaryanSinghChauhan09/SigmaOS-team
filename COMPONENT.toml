@@ -1,17 +1,17 @@
 [component]
 name = "SigmaOS-team"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
-description = "SigmaOS SigmaOS-team component"
+description = "Linux team driver model: aggregated ports, TX runners (roundrobin/activebackup/broadcast/lacp/loadbalance), link-watch failover"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["team-model", "link-aggregation", "failover"]
 depends_on = []
 
 [maturity]
-status = "Scaffold"
-test_evidence = "Compiles and passes AAA unit tests"
-next_milestone = "Hardware and runtime integration"
+status = "Beta"
+test_evidence = "10 tests green; CLI e2e verified (priority failover, lacp flow stability, JSON persistence)"
+next_milestone = "netlink device creation, LACPDU state machine, probe backends, stats export"

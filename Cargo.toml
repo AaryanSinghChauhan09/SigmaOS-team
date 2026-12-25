@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS component: SigmaOS-team"
+description = "Network interface aggregation (Linux team-driver-inspired) — aggregated ports, TX runner selection, link-watch policies, atomic JSON state"
 repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-team"
 license = "GPL-3.0-or-later"
 keywords = ["sigmaos", "os", "systems"]
@@ -19,9 +19,12 @@ crate-type = ["rlib"]
 [dependencies]
 thiserror = "1.0"
 log = "0.4"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
 
 [dev-dependencies]
 pretty_assertions = "1.4"
+tempfile = "3"
 
 [features]
 default = []

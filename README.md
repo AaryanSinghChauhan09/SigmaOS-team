@@ -1,29 +1,78 @@
 # SigmaOS-team
 
-SigmaOS SigmaOS-team component
+Linux team-driver model for SigmaOS — network interface aggregation
+with pluggable TX runners, port link state, and link-watch policies.
 
-- **Category:** System Services
+- **Category:** Network
 - **Engine:** team
 - **Tier:** 2
 - **Language:** Rust
-- **Provides:** component
+- **Provides:** team model, runners, link-watch
 
-Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
-multi-repository component ecosystem.
+## What it does
+
+- **Team/Port model** — a team interface owns up to 16 ports with
+  link state, priority, and TX/RX queue counters.
+- **Runners (TX selection)** — `roundrobin` (per-packet over up
+  ports), `activebackup` (highest-priority up port, automatic
+  failover), `broadcast` (fan-out to all up ports), `lacp`
+  (802.3ad-style consistent hash of a flow key), `loadbalance`
+  (shortest TX queue).
+- **Link-watch policies** — `passive`/`ethtool`/`arp`/`nsna` recorded
+  per team; `apply_watch` ingests probe results and reports state
+  changes.
+- **Persistence** — atomic JSON under the XDG state dir.
+
+## CLI
+
+```sh
+sigmaos-team create team0 --runner activebackup --watch ethtool
+sigmaos-team add team0 eth0 --priority 5
+sigmaos-team add team0 eth1 --priority 10
+sigmaos-team link team0 eth0 up
+sigmaos-team link team0 eth1 up
+sigmaos-team tx team0 --n 4          # all picks → eth1 (priority)
+sigmaos-team link team0 eth1 down
+sigmaos-team tx team0                # fails over → eth0
+sigmaos-team runner team0 lacp
+sigmaos-team tx team0 --key 42 --n 4 # flow-stable picks
+sigmaos-team list --json
+```
+
+All commands accept `--state PATH`; `list`/`show`/`tx` accept `--json`.
+
+## Library
+
+```rust
+use sigmaos_team_lib::{Team, Runner, LinkWatch, Link};
+
+let mut t = Team::new("team0", Runner::ActiveBackup, LinkWatch::Ethtool);
+t.add_port("eth0")?;
+t.set_link("eth0", Link::Up)?;
+let port = t.tx(flow_key)?;          // selected port name
+```
+
+## Honest limits
+
+- Control-plane model only — no netlink, no actual interface
+  creation, no LACPDU exchange. Callers feed link states from their
+  own probe backends (`ethtool`/`arp`/`NSNAping` equivalents).
+- `lacp` hashing is a software consistent-hash, not a full 802.3ad
+  state machine (no partner sync, marker protocol, or collector
+  distribution).
+- Broadcast returns the selection port; fan-out is the caller's job.
 
 ## Build & Test
 
 ```sh
 cargo build
 cargo test
+cargo clippy --all-targets -- -D warnings
+cargo fmt --check
 ```
 
-## Contract
-
-This component declares its interface in `COMPONENT.toml`:
-
-- `provides` — capabilities other components may depend on
-- `depends_on` — component names this component requires
+Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
+multi-repository component ecosystem.
 
 ## License
 
