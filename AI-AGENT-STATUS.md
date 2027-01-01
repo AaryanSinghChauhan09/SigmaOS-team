@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-team
 - **Description:** Linux team driver model: aggregated ports, TX runners (roundrobin/activebackup/broadcast/lacp/loadbalance), link-watch failover
-- **Implementation:** Rust — 4 source file(s), ~940 LOC + 1 shell script(s), ~76 LOC
+- **Implementation:** Rust — 4 source file(s), ~940 LOC + 1 shell script(s), ~78 LOC
 - **Language:** rust · **Maturity:** Beta
-- **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** chore: scaffold SigmaOS-team component (2026-12-25)
-- **Working tree:** 18 uncommitted change(s)
+- **Tests:** no `tests/` dir · **CI workflows:** 2
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
+- **Working tree:** clean
 
 ## Connection status
 
