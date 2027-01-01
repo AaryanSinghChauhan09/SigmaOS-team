@@ -23,3 +23,16 @@ Two modules behind one lib; runner selection is pure functions over port state â
 ## 4. Honest limits & scope split
 
 No netlink/device creation, no real LACPDU exchange (lacp = consistent-hash only), no probe backends yet. Distinct from `SigmaOS-network-config` (netplan-style declarative config) and `SigmaOS-load-balancer` (L4 upstream pools) â€” this owns the kernel team/bonding driver model.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Beta`
+- **Next milestone:** netlink device creation, LACPDU state machine, probe backends, stats export
+- **Test evidence:** 10 tests green; CLI e2e verified (priority failover, lacp flow stability, JSON persistence)
+- Declared next milestone: netlink device creation, LACPDU state machine, probe backends, stats export
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
