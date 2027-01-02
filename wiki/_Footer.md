@@ -1,0 +1,1 @@
+**SigmaOS-team** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-team) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-team/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
