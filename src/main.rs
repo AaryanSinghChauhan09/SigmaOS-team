@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! sigmaos-team — team interface CLI.
 //!
 //!   create NAME --runner R [--watch W]     create team (ports start down)
