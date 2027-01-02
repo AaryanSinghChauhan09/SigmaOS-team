@@ -1,6 +1,7 @@
 ## SigmaOS-team
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-team — Development Plan
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-team — Regression Matrix
 - [SIGMAOS-TEAM_Wiki](SIGMAOS-TEAM_Wiki.md) — SigmaOS-SigmaOS-team Component Wiki
 
